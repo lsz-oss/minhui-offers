@@ -4,26 +4,53 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
 import org.json.*;
+import java.net.URI;
+import java.net.http.*;
+import java.io.*;
+import java.time.Duration;
+import java.util.zip.GZIPInputStream;
 
 public final class Collector {
+    private static final HttpClient HTTP=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(14)).build();
+    static List<JSONObject> collect(String[] f)throws Exception{
+        try{return Feeds.parse(f,Feeds.download(f),Feeds.today());}
+        catch(IOException ex){
+            String msg=String.valueOf(ex.getMessage());
+            if(msg.startsWith("HTTP 4")||ex instanceof javax.net.ssl.SSLException)throw ex;
+            Thread.sleep(1500);
+            HttpRequest req=HttpRequest.newBuilder(URI.create(f[2])).timeout(Duration.ofSeconds(24))
+                .header("Accept-Encoding","gzip").header("User-Agent","MinHuiFeed/1.1 (+https://github.com/lsz-oss/minhui-offers)").build();
+            HttpResponse<InputStream> res=HTTP.send(req,HttpResponse.BodyHandlers.ofInputStream());
+            try(InputStream raw=res.body()){
+                if(res.statusCode()!=200)throw new IOException("HTTP "+res.statusCode());
+                try(InputStream in=res.headers().firstValue("Content-Encoding").orElse("").equalsIgnoreCase("gzip")?new GZIPInputStream(raw):raw){
+                    String body=new String(in.readNBytes(f[0].equals("fjn")?260000:850000),StandardCharsets.UTF_8);
+                    return Feeds.parse(f,body,Feeds.today());
+                }
+            }
+        }
+    }
     public static void main(String[] args)throws Exception {
         Path target=Paths.get("offers.json");
-        ExecutorService pool=Executors.newFixedThreadPool(4);
+        ExecutorService pool=Executors.newFixedThreadPool(6,r->{Thread t=new Thread(r);t.setDaemon(true);return t;});
         Map<String,Future<List<JSONObject>>> pending=new LinkedHashMap<>();
-        for(String[] f:Feeds.LIST)pending.put(f[0],pool.submit(()->Feeds.parse(f,Feeds.download(f),Feeds.today())));
+        for(String[] f:Feeds.LIST)pending.put(f[0],pool.submit(()->collect(f)));
         pool.shutdown();
         JSONObject feeds=new JSONObject();
         StringBuilder message=new StringBuilder("## 公开来源检查\n\n");
         for(String id:pending.keySet()){
             try{
-                List<JSONObject> batch=pending.get(id).get(30,TimeUnit.SECONDS);
+                List<JSONObject> batch=pending.get(id).get(55,TimeUnit.SECONDS);
                 if(batch.size()>150)throw new IllegalStateException();
                 feeds.put(id,new JSONArray(batch));
                 message.append("- ").append(id).append(" · ").append(batch.size()).append(" 条\n");
             }catch(Exception ex){
                 pending.get(id).cancel(true);
                 message.append("- ").append(id).append(" · 获取失败，手机将尝试直连\n");
-                System.out.println("::warning::Source unavailable: "+id);
+                Throwable cause=ex instanceof ExecutionException?ex.getCause():ex;
+                String error=String.valueOf(cause.getMessage());
+                String reason=error.matches("HTTP [0-9]{3}|页面格式变化")?error:cause.getClass().getSimpleName();
+                System.out.println("::warning::Source unavailable: "+id+" ("+reason+")");
             }
         }
         pool.shutdownNow();
