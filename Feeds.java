@@ -23,8 +23,97 @@ public final class Feeds {
         {"mt7","美团会员","https://source.meituan.com/meituan-member"},
         {"huo2","活动资讯网 · 第三方","https://www.huodong8.com/feed"},
         {"epic","Epic 国区","https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN"},
-        {"ith","IT之家","https://www.ithome.com/rss/"}
+        {"ith","IT之家","https://www.ithome.com/rss/"},
+        {"ai","AI 个人权益清单","https://github.com/lsz-oss/minhui-offers"},
+        {"aiq","量子位","https://www.qbitai.com/feed"},
+        {"aip","小众软件","https://www.appinn.com/feed/"},
+        {"aigo","9to5Google","https://9to5google.com/feed/"},
+        {"aioai","OpenAI 公告","https://openai.com/news/rss.xml"},
+        {"air","OpenRouter","https://openrouter.ai/api/v1/models"}
     };
+static final String[][] CATALOG={
+{"国内","折扣","千问 · HappyWan 限免与创作会员特价","首页曾标创作会员 2.7 折起，需核对当前活动","打开千问首页，查看 HappyWan 活动入口。限免针对指定创作功能，折扣会员仍需付费。未公布统一结束日，若入口已下线请勿按旧价购买。","https://www.qianwen.com/qianwen","2026-12-25","until"},
+        {"国内","签到","华为云码道 · 个人版每日领积分","体验版、轻享版每天 50 积分，当日有效","仅限已切换到积分计费的个人版。打开码道右上角「限时福利」，选择「每日领取」。不同套餐额度有差异，未升级的账号可能看不到入口。","https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html","2026-12-31","end"},
+        {"国内","签到","TRAE 中国版 · 免费用户签到","客户端头像菜单内签到，另有每月登录奖励","个人免费用户在客户端点头像，查看「每日签到」。官方当前列出每日 50 积分、每月登录 500 积分，签到属于限时权益。以到账及有效期页面为准。","https://docs.trae.cn/ide_plans-and-billing","2027-01-18","until"},
+        {"国内","签到","LiblibAI · 登录领创作积分","每日登录入口标示 20 积分，供图片或视频体验","登录后查看当日实际可领积分。这里只推荐登录权益，无需参加邀请付费会员的活动。不同模型消耗不同。","https://www.liblib.art/","2027-01-18","until"},
+        {"国内","试用","阿里云百炼 · 新人模型额度","首次开通并实名，按模型与地域发放","在百炼控制台的免费额度页看余额和有效期。优先开启免费额度用完即停，留意插件和其他收费项目。仅适合想试用 API 的个人。","https://help.aliyun.com/zh/model-studio/new-free-quota","2027-03-19","until"},
+        {"国内","试用","火山方舟 · 新用户推理额度","个人实名认证后核对可用模型和试用量","符合条件的新账号可在方舟查看免费推理额度和安心体验模式。仅抵扣指定在线调用，插件、存储等可能另收费，调用前确认计费方式。","https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh","2027-03-19","until"},
+        {"国内","免费版","DeepSeek · 手机端免费对话","问答、写作与推理，使用官方 App","从官方页面获取应用，登录后使用基础对话功能。手机端免费使用与开发者 API 计费分开。","https://download.deepseek.com/app/","2027-03-19","until"},
+        {"国内","免费版","Kimi · 个人免费方案","可有限使用对话和 Kimi Work","查看个人方案表中 Free 一栏。免费方案的模型和工作区额度有限，付费加速与 API 另计。","https://www.kimi.com/resources/kimi-k3-1-pro-pricing","2027-03-19","until"},
+        {"国内","免费版","腾讯 WorkBuddy · 体验版","个人可试用办公和任务助手","选择免费体验版，按客户端显示的可用模型和积分执行任务。高阶功能可能要求升级。","https://www.codebuddy.cn/docs/workbuddy/Pricing","2027-03-19","until"},
+        {"国内","免费模型","智谱 · Flash 模型免费入口","查看 GLM-4.7-Flash 等免费模型的最新状态","在开放平台查找当前明确标为免费的 Flash 型号。需注册，可能要求实名。其他模型、搜索或工具可能另行计费。","https://docs.bigmodel.cn/cn/update/new-releases","2027-03-19","until"},
+        {"海外","折扣","Midjourney · 年付省 20%","付费订阅 · 对比连续按月购买的费用","在官网切换年付与月付，核对全年应付总额和自动续费。只有计划长期使用才适合年付。","https://www.midjourney.com/pricing","2027-03-19","until"},
+        {"海外","折扣","ElevenLabs · 年付减免两个月费用","指定语音套餐年付优惠，另有免费档","查看年付总价和续费日期。只想体验配音可先使用 Free，注意免费版的使用许可和额度。","https://elevenlabs.io/pricing","2027-03-19","until"},
+        {"海外","试用","Runway · 新账号创作点数","免费方案含一次性 125 点，不按月刷新","登录后查看剩余积分及可用模型，生成视频前核对单次扣点。免费版可能限制导出规格。","https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details","2027-03-19","until"},
+        {"海外","试用","Notion AI · 免费方案体验额度","个人工作区也能试用写作、编辑和问答","在 Notion 中发起 AI 请求，收到回复会消耗试用次数。额度用完后继续使用可能需要付费升级。","https://www.notion.com/zh-cn/help/complimentary-ai-responses","2027-03-19","until"},
+        {"海外","免费版","Suno · 每日音乐生成额度","免费档每天 50 点，非商业用途","登录后查看当日剩余点数，选择免费档可用的作曲模型。若要商业发布，先核对作品生成时对应的授权。","https://suno.com/pricing","2027-03-19","until"},
+        {"海外","免费版","Adobe Firefly · 每日免费生成","体验图片、音频和视频创作","在个人方案中选择 Firefly Free。可用模型和次数有上限，高级功能可能需额外积分。","https://www.adobe.com/products/firefly/features.html","2027-03-19","until"},
+        {"海外","免费版","ChatGPT · 个人免费版","文本对话和部分工具，有用量限制","只在官方支持地区使用。查看免费方案可用的对话、文件和图片功能，API 另计费。","https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq","2027-03-19","until"},
+        {"海外","免费版","Claude · 个人免费版","网页、桌面和移动端，分时段限额","在官方支持地区选择个人 Free 方案，核对用量和重置时间。开发接口不包含在个人免费额度中。","https://claude.com/pricing","2027-03-19","until"},
+        {"海外","免费版","Gemini · 个人免费档","对话与部分生成工具，按地区开放","使用符合条件的个人 Google 账号。只需基础功能时选择 Free，订阅试用若要求付款方式请核对续费日期。","https://gemini.google/subscriptions/","2027-03-19","until"},
+        {"海外","免费版","GitHub Copilot · 个人免费编程助手","个人账号可用，无需学生或企业认证","在个人方案中选择 Free，查看代码补全与 AI 交互用量。组织托管账号可能有额外限制。","https://github.com/features/copilot/plans","2027-03-19","until"},
+        {"海外","免费版","Cursor · 免费编程方案","个人用户可体验代码编辑和 AI 代理","选择 Free 查看当前额度。高级模型、额外用量和付费订阅需另外确认。","https://cursor.com/en-US/pricing","2027-03-19","until"},
+        {"海外","免费版","Perplexity · 基础搜索","使用标准免费档体验带来源的 AI 搜索","在个人账号查看 Free 或 Standard 的搜索与文件额度。专业搜索及研究模式可能另有限制。","https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you","2027-03-19","until"},
+
+    };
+    static List<JSONObject> catalog(LocalDate day)throws Exception{
+        List<JSONObject> out=new ArrayList<>();
+        for(String[] row:CATALOG){
+            if(day.toString().compareTo(row[6])>0)continue;
+            JSONObject o=new JSONObject().put("src","ai").put("area",row[0]).put("cat","AI 福利").put("kind",row[1])
+                .put("title",row[2]).put("sub",row[3]).put("desc",row[4]).put("url",row[5])
+                .put("date","2026-12-19").put(row[7],row[6]);
+            if(row[7].equals("end"))o.put("limit","活动截止");
+            out.add(o);
+        }
+        return out;
+    }
+    static final Pattern PRODUCT=Pattern.compile("(?i)(\\bAI\\b|AI助手|AI工具|AI编程|AI模型|大模型|智能体|豆包|千问|元宝|智谱|即梦|可灵|通义|文心|讯飞星火|chatgpt|codex|openai|claude|gemini|copilot|perplexity|cursor|midjourney|suno|deepseek|kimi|trae\\b|notebooklm|grok\\b|qwen|chatbot|openrouter|free api|开放API)");
+    static final Pattern BENEFIT=Pattern.compile("(?i)(免费|限免|折扣|半价|赠送|送会员|签到领|送积分|[0-9]折|试用|降价|优惠|\\bfree\\b|discount|\\btrial\\b|% off|half price|bonus credits|free tier)");
+    static final Pattern RESTRICTED=Pattern.compile("(?i)(学生|在校|教育专属|教师|受邀|邀测|内测|邀请码|邀请制|白名单|抽奖|企业|初创|融资|车主|终止|不再免费|取消免费|停止免费|下架|骗局|泄露|students?|teacher|invitation|invite.only|enterprise|startup|business plan|education|giveaway|ends today|no longer free|ends free|scam)");
+    static List<JSONObject> aiNews(String[] f,String body,LocalDate day)throws Exception{
+        List<JSONObject> rows=new ArrayList<>();
+        Document doc=Jsoup.parse(body,f[2],Parser.xmlParser());
+        int valid=0;
+        Set<String> urls=new HashSet<>();
+        for(Element node:doc.select("item")){
+            String t=node.select("title").text().trim(),u=node.select("link").text().trim();
+            if(!allowed(f[0],u)||!urls.add(u)||t.isEmpty())continue;
+            LocalDate d;
+            try{d=ZonedDateTime.parse(node.select("pubDate").text(),DateTimeFormatter.RFC_1123_DATE_TIME).withZoneSameInstant(ZoneId.of("Asia/Shanghai")).toLocalDate();}
+            catch(Exception skip){continue;}
+            valid++;
+            if(d.isBefore(day.minusDays(5))||d.isAfter(day)||t.length()>170||!BENEFIT.matcher(t).find()||RESTRICTED.matcher(t).find())continue;
+            if(!PRODUCT.matcher(t).find()&&!f[0].equals("aioai"))continue;
+            rows.add(new JSONObject().put("src",f[0]).put("area","待核实").put("cat","AI 福利").put("kind","新线索")
+                .put("title",t).put("url",u).put("date",d.toString()).put("until",d.plusDays(5).toString())
+                .put("sub","标题匹配 · 个人资格、地区和有效期尚未确认")
+                .put("desc","请先阅读报道，再到产品官网核对账号资格、价格和续费条件。此线索不等于可直接领取。"));
+        }
+        if(valid==0)throw new IOException("页面格式变化");
+        return rows;
+    }
+    static List<JSONObject> freeModels(String body,LocalDate day)throws Exception{
+        JSONArray data=new JSONObject(body).getJSONArray("data");
+        if(data.length()==0)throw new IOException("模型目录为空");
+        List<JSONObject> result=new ArrayList<>();
+        for(int i=0;i<data.length();i++){
+            JSONObject o=data.getJSONObject(i),price=o.optJSONObject("pricing");
+            String id=o.optString("id");
+            if(price==null||!id.matches("[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+:free")||
+                price.optDouble("prompt",-1)!=0||price.optDouble("completion",-1)!=0)continue;
+            LocalDate d=Instant.ofEpochSecond(o.optLong("created",0)).atZone(ZoneId.of("Asia/Shanghai")).toLocalDate();
+            if(d.isAfter(day)||d.isBefore(day.minusDays(30)))continue;
+            result.add(new JSONObject().put("src","air").put("area","海外").put("cat","AI 福利").put("kind","免费模型")
+                .put("title","OpenRouter · "+id).put("url","https://openrouter.ai/"+id)
+                .put("date",d.toString()).put("until",day.plusDays(1).toString())
+                .put("sub","近期上架 · 目录标注输入和输出单价为零")
+                .put("desc","仅限名称以 :free 结尾的版本。登录后核对供应商和当前费用，再使用聊天或 API。可能限速、排队或下线，其他版本与附加功能可能收费。"));
+        }
+        result.sort((a,b)->b.optString("date").compareTo(a.optString("date")));
+        return result.subList(0,Math.min(8,result.size()));
+    }
+
     static final String[] CITIES={"福州","厦门","泉州","漳州","莆田","三明","南平","龙岩","宁德","平潭"};
     static final Pattern OFFER=Pattern.compile("消费券|代金券|购物券|礼券|优惠券|券包|立减|满减|折扣|返现|直降|限免|免费领|限时免费|喜加一|以旧换新|购车补贴|购车补助|促消费|消费补贴|旅游优惠|门票优惠|免门票|免票|半价|红包|国补|好价|优惠活动|首绑|礼包|[0-9]折起|[0-9]元购|[0-9]元券|[0-9]元起售.*补贴");
     static final Pattern DROP=Pattern.compile("商户报名|商家报名|商户招募|企业申报|公示|征集|名单|采购|遴选|诈骗|反诈|骗局|取消资格|已结束|辟谣|谣言|反补贴|违法|查处");
@@ -34,19 +123,22 @@ public final class Feeds {
         try {
             URI u=new URI(url);
             if(!"https".equals(u.getScheme())||u.getPort()!=-1||u.getUserInfo()!=null||u.getHost()==null)return false;
+            if(src.equals("ai")){for(String[] row:CATALOG)if(row[5].equals(url))return true;return url.equals("https://github.com/lsz-oss/minhui-offers");}
+            if(src.equals("air")&&"openrouter.ai".equals(u.getHost()))return true;
             if(src.equals("epic")&&u.getHost().equals("store.epicgames.com"))return true;
             for(String[] f:LIST)if(f[0].equals(src))return new URI(f[2]).getHost().equals(u.getHost());
         }catch(Exception ignored){}
         return false;
     }
     static String download(String[] f)throws Exception{
+        if(f[0].equals("ai"))return "";
         HttpURLConnection c=(HttpURLConnection)new URL(f[2]).openConnection();
         c.setConnectTimeout(7500); c.setReadTimeout(9000);
         c.setInstanceFollowRedirects(false);
         c.setRequestProperty("User-Agent","Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36");
         try {
             if(c.getResponseCode()!=200) throw new IOException("HTTP "+c.getResponseCode());
-            int left=f[0].equals("fjn")?220000:850000;
+            int left=f[0].equals("fjn")?220000:f[0].equals("air")?4000000:f[0].equals("aioai")?145000:850000;
             try(InputStream in=c.getInputStream(); ByteArrayOutputStream out=new ByteArrayOutputStream()){
                 byte[] b=new byte[8192]; int n;
                 while(left>0&&(n=in.read(b,0,Math.min(left,b.length)))>0){out.write(b,0,n);left-=n;}
@@ -112,6 +204,9 @@ public final class Feeds {
     }
     static List<JSONObject> parse(String[] f,String body,LocalDate day)throws Exception{
         String id=f[0]; boolean rss=id.equals("ith")||id.equals("huo2");
+        if(id.equals("ai"))return catalog(day);
+        if(id.equals("air"))return freeModels(body,day);
+        if(id.startsWith("ai"))return aiNews(f,body,day);
         if(id.equals("epic"))return games(body,day);
         Document doc=Jsoup.parse(body,f[2],rss?Parser.xmlParser():Parser.htmlParser());
         if(id.startsWith("mt"))return meituan(id,doc,day);
@@ -164,7 +259,10 @@ public final class Feeds {
     static boolean match(JSONObject o,JSONObject p,String day){
         if(!active(o,day))return false;
         String area=p.optString("area","福建"),region=o.optString("area");
-        if(region.equals("全国")){if(!p.optBoolean("national",true))return false;}
+        if("AI 福利".equals(o.optString("cat"))){
+            if("待核实".equals(region)&&!p.optBoolean("aiLeads",false))return false;
+            if("海外".equals(region)&&!p.optBoolean("aiWorld",true))return false;
+        }else if(region.equals("全国")){if(!p.optBoolean("national",true))return false;}
         else if(!area.equals("福建")&&(!region.equals("福建")&&!region.equals(area)||area.equals(o.optString("exclude"))))return false;
         String cat=p.optString("cat","全部");
         if(!cat.equals("全部")&&!cat.equals(o.optString("cat")))return false;
@@ -172,7 +270,7 @@ public final class Feeds {
         if(keys.isEmpty())return true;
         String source="";
         for(String[] f:LIST)if(f[0].equals(o.optString("src")))source=f[1];
-        String text=(o.optString("title")+o.optString("sub")+o.optString("area")+o.optString("cat")+source).toLowerCase(Locale.ROOT);
+        String text=(o.optString("title")+o.optString("sub")+o.optString("area")+o.optString("cat")+o.optString("kind")+source).toLowerCase(Locale.ROOT);
         for(String k:keys.toLowerCase(Locale.ROOT).split("[\\s,，、]+"))if(!k.isEmpty()&&text.contains(k))return true;
         return false;
     }
