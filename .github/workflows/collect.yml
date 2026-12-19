@@ -1,0 +1,44 @@
+name: MinHui public offers
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    paths:
+      - 'Collector.java'
+      - 'Feeds.java'
+      - '.github/workflows/collect.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minhui-public-feed
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and check fixed Java dependencies
+        run: |
+          set -eu
+          curl --retry 2 -fsSLo jsoup.jar https://repo.maven.apache.org/maven2/org/jsoup/jsoup/1.18.3/jsoup-1.18.3.jar
+          curl --retry 2 -fsSLo json.jar https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar
+          echo '5be1ccd3228ae5fd6eed1bd6d827bac2bc65b91c20e9957d16ea65f739f15302  jsoup.jar' | sha256sum -c -
+          echo '3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  json.jar' | sha256sum -c -
+      - name: Read public sources
+        run: |
+          set -eu
+          javac --release 17 -encoding UTF-8 -cp jsoup.jar:json.jar -d classes Feeds.java Collector.java
+          java -cp classes:jsoup.jar:json.jar cn.minhui.radar.Collector
+      - name: Publish only the data file
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- offers.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public offers' -- offers.json
+            git push origin "HEAD:$GITHUB_REF"
+          fi
