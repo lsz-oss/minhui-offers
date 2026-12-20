@@ -1,0 +1,19 @@
+{
+  "fj": {"articles": ["swt.fujian.gov.cn"], "media": []},
+  "xm4": {"articles": ["swj.xm.gov.cn"], "media": []},
+  "fjn": {"articles": ["news.fznews.com.cn"], "media": ["img.fznews.com.cn"]},
+  "cibn": {"articles": ["creditcard.cib.com.cn"], "media": []},
+  "abc": {"articles": ["www.abchina.com"], "media": []},
+  "psbc": {"articles": ["www.psbc.com"], "media": []},
+  "mt6": {"articles": ["source.meituan.com"], "media": []},
+  "mt7": {"articles": ["source.meituan.com"], "media": []},
+  "huo2": {"articles": ["www.huodong8.com"], "media": ["pic.huodong8.com"]},
+  "epic": {"articles": ["store.epicgames.com"], "media": ["cdn1.epicgames.com"]},
+  "ith": {"articles": ["www.ithome.com"], "media": ["img.ithome.com", "img1.ithome.com"]},
+  "ai": {"articles": ["claude.com", "cursor.com", "docs.bigmodel.cn", "docs.trae.cn", "docs.volcengine.com", "download.deepseek.com", "elevenlabs.io", "gemini.google", "github.com", "help.aliyun.com", "help.openai.com", "help.runwayml.com", "suno.com", "support.huaweicloud.com", "www.adobe.com", "www.codebuddy.cn", "www.kimi.com", "www.liblib.art", "www.midjourney.com", "www.notion.com", "www.perplexity.ai", "www.qianwen.com"], "media": ["img.alicdn.com"]},
+  "aiq": {"articles": ["www.qbitai.com"], "media": ["i.qbitai.com"]},
+  "aip": {"articles": ["www.appinn.com"], "media": []},
+  "aigo": {"articles": ["9to5google.com"], "media": ["i0.wp.com", "i1.wp.com", "i2.wp.com", "i3.wp.com"]},
+  "aioai": {"articles": ["openai.com"], "media": ["cdn.openai.com"]},
+  "air": {"articles": ["openrouter.ai"], "media": []}
+}

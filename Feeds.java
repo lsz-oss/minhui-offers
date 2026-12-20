@@ -105,7 +105,7 @@ static final String[][] CATALOG={
             LocalDate d=Instant.ofEpochSecond(o.optLong("created",0)).atZone(ZoneId.of("Asia/Shanghai")).toLocalDate();
             if(d.isAfter(day)||d.isBefore(day.minusDays(30)))continue;
             result.add(new JSONObject().put("src","air").put("area","海外").put("cat","AI 福利").put("kind","免费模型")
-                .put("title","OpenRouter · "+id).put("url","https://openrouter.ai/"+id)
+                .put("title","OpenRouter · "+id).put("url",o.optString("url",""))
                 .put("date",d.toString()).put("until",day.plusDays(1).toString())
                 .put("sub","近期上架 · 目录标注输入和输出单价为零")
                 .put("desc","仅限名称以 :free 结尾的版本。登录后核对供应商和当前费用，再使用聊天或 API。可能限速、排队或下线，其他版本与附加功能可能收费。"));
@@ -171,7 +171,7 @@ static final String[][] CATALOG={
                     ZonedDateTime end=Instant.parse(offer.getString("endDate")).minusSeconds(1).atZone(zone);
                     if(start.toLocalDate().isAfter(day)||end.toLocalDate().isBefore(day)||offer.getJSONObject("discountSetting").optInt("discountPercentage",-1)!=0)continue;
                     result.add(new JSONObject().put("src","epic").put("area","全国").put("cat","折扣福利")
-                        .put("url","https://store.epicgames.com/zh-CN/p/"+slug).put("title","Epic 限免 · "+game.getString("title"))
+                        .put("url",game.optString("url","")).put("title","Epic 限免 · "+game.getString("title"))
                         .put("date",start.toLocalDate().toString()).put("end",end.toLocalDate().toString()).put("limit","领取截止")
                         .put("sub","国区账号 · 北京时间 "+end.format(DateTimeFormatter.ofPattern("MM/dd HH:mm"))+" 前核对价格")
                         .put("desc","可用手机打开 Epic 商城，登录国区账号。确认订单为 0 元再领取。可能为电脑游戏，设备和地区限制以商品页为准。"));

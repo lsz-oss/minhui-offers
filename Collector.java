@@ -31,22 +31,42 @@ public final class Collector {
         }
     }
     public static void main(String[] args)throws Exception {
-        Path target=Paths.get("offers.json");
-        ExecutorService pool=Executors.newFixedThreadPool(6,r->{Thread t=new Thread(r);t.setDaemon(true);return t;});
+        boolean dry=args.length==1&&args[0].equals("--dry-run");
+        int limit=dry?10:Integer.parseInt(System.getenv().getOrDefault("PER_SOURCE_LIMIT","10"));
+        Path target=Paths.get(dry?"dry-run.json":"offers.json");
+        ExecutorService pool=Executors.newFixedThreadPool(3,r->{Thread t=new Thread(r);t.setDaemon(true);return t;});
         Map<String,Future<List<JSONObject>>> pending=new LinkedHashMap<>();
-        for(String[] f:Feeds.LIST)pending.put(f[0],pool.submit(()->collect(f)));
+        for(String[] f:Feeds.LIST)pending.put(f[0],pool.submit(()->{
+            List<JSONObject> input=collect(f),out=new ArrayList<>();
+            Verification.Stats stat=new Verification.Stats();
+            for(JSONObject o:input.subList(0,Math.min(limit,input.size()))){
+                try{
+                    out.add(Verification.verify(o,Verification::fetch,Verification::infer,stat));
+                    stat.accepted++;
+                }catch(Exception bad){
+                    String msg=bad.getClass()==IOException.class?bad.getMessage():bad.getClass().getSimpleName();
+                    if(msg==null||!msg.matches("[a-zA-Z0-9 ./_-]{1,50}"))msg=bad.getClass().getSimpleName();
+                    System.out.println("reject "+f[0]+" #"+stat.checked+" "+msg);
+                }
+            }
+            System.out.println("stats "+f[0]+" available="+input.size()+" "+stat);
+            return out;
+        }));
         pool.shutdown();
         JSONObject feeds=new JSONObject();
+        Set<String> seen=new HashSet<>();
         StringBuilder message=new StringBuilder("## 公开来源检查\n\n");
         for(String id:pending.keySet()){
             try{
-                List<JSONObject> batch=pending.get(id).get(55,TimeUnit.SECONDS);
+                List<JSONObject> batch=pending.get(id).get(480,TimeUnit.SECONDS);
+                batch.removeIf(o->!seen.add(o.getString("id")));
                 if(batch.size()>150)throw new IllegalStateException();
                 feeds.put(id,new JSONArray(batch));
                 message.append("- ").append(id).append(" · ").append(batch.size()).append(" 条\n");
             }catch(Exception ex){
                 pending.get(id).cancel(true);
-                message.append("- ").append(id).append(" · 获取失败，手机将尝试直连\n");
+                feeds.put(id,new JSONArray());
+                message.append("- ").append(id).append(" · 获取失败，本轮无可推送数据\n");
                 Throwable cause=ex instanceof ExecutionException?ex.getCause():ex;
                 String error=String.valueOf(cause.getMessage());
                 String reason=error.matches("HTTP [0-9]{3}|页面格式变化")?error:cause.getClass().getSimpleName();
@@ -59,14 +79,15 @@ public final class Collector {
             Files.writeString(Paths.get(System.getenv("GITHUB_STEP_SUMMARY")),message.toString(),StandardOpenOption.CREATE,StandardOpenOption.APPEND);
         if(feeds.length()==0)throw new IllegalStateException("All sources unavailable. Keeping last successful snapshot.");
         long now=System.currentTimeMillis();
-        if(Files.isRegularFile(target)){
+        if(!dry&&Files.isRegularFile(target)){
             JSONObject old=new JSONObject(Files.readString(target));
             long age=now-old.optLong("generated");
-            if(old.optInt("schema")==1&&age>=0&&age<7200000L&&feeds.similar(old.optJSONObject("feeds"))){
+            if(old.optInt("contract")==1&&old.optInt("schema")==1&&age>=0&&age<7200000L&&feeds.similar(old.optJSONObject("feeds"))){
                 System.out.println("No change. Fresh snapshot retained.");return;
             }
         }
-        JSONObject data=new JSONObject().put("schema",1).put("generated",now).put("feeds",feeds);
+        JSONObject data=new JSONObject().put("schema",1).put("contract",1).put("generated",now).put("feeds",feeds);
+        Verification.check(data);
         byte[] raw=data.toString().getBytes(StandardCharsets.UTF_8);
         if(raw.length>700000)throw new IllegalStateException("Snapshot too large");
         Files.write(target,raw);

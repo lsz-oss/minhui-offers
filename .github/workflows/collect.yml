@@ -7,6 +7,9 @@ on:
     paths:
       - 'Collector.java'
       - 'Feeds.java'
+      - 'sources.json'
+      - 'Verification.java'
+      - 'Fixtures.java'
       - '.github/workflows/collect.yml'
 permissions:
   contents: write
@@ -17,7 +20,7 @@ jobs:
   collect:
     if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Fetch and check fixed Java dependencies
@@ -27,11 +30,32 @@ jobs:
           curl --retry 2 -fsSLo json.jar https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar
           echo '5be1ccd3228ae5fd6eed1bd6d827bac2bc65b91c20e9957d16ea65f739f15302  jsoup.jar' | sha256sum -c -
           echo '3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  json.jar' | sha256sum -c -
+      - uses: actions/cache@v4
+        with:
+          path: .model
+          key: minhui-qwen-74a4da8c9fdb
+      - name: Start optional local step selector
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          set -eu
+          mkdir -p .model
+          if [ ! -s .model/steps.gguf ]; then
+            curl -fsSL --max-time 100 https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf -o "$RUNNER_TEMP/model"
+            mv "$RUNNER_TEMP/model" .model/steps.gguf
+          fi
+          echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  .model/steps.gguf' | sha256sum -c -
+          docker run -d --name steps --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:18080:8080 -v "$PWD/.model:/models:ro" ghcr.io/ggml-org/llama.cpp:server -m /models/steps.gguf --alias steps --host 0.0.0.0 --port 8080 -c 2048 -np 1 -t 2
+          curl -fsS --retry 8 --retry-delay 3 --retry-connrefused http://127.0.0.1:18080/health
+          echo 'MINHUI_LOCAL_MODEL=steps' >> "$GITHUB_ENV"
       - name: Read public sources
         run: |
           set -eu
-          javac --release 17 -encoding UTF-8 -cp jsoup.jar:json.jar -d classes Feeds.java Collector.java
+          javac --release 17 -encoding UTF-8 -cp jsoup.jar:json.jar -d classes Feeds.java Collector.java Verification.java Fixtures.java
+          java -cp classes:jsoup.jar:json.jar cn.minhui.radar.Fixtures
           java -cp classes:jsoup.jar:json.jar cn.minhui.radar.Collector
+      - name: Validate snapshot schema, domains and legacy limits
+        run: java -cp classes:jsoup.jar:json.jar cn.minhui.radar.Verification offers.json
       - name: Publish only the data file
         run: |
           set -eu
