@@ -32,7 +32,7 @@ public final class Collector {
     }
     public static void main(String[] args)throws Exception {
         boolean dry=args.length==1&&args[0].equals("--dry-run");
-        int limit=dry?10:Integer.parseInt(System.getenv().getOrDefault("PER_SOURCE_LIMIT","10"));
+        int limit=dry?10:Integer.parseInt(System.getenv().getOrDefault("PER_SOURCE_LIMIT","25"));
         Path target=Paths.get(dry?"dry-run.json":"offers.json");
         ExecutorService pool=Executors.newFixedThreadPool(3,r->{Thread t=new Thread(r);t.setDaemon(true);return t;});
         Map<String,Future<List<JSONObject>>> pending=new LinkedHashMap<>();
@@ -54,6 +54,7 @@ public final class Collector {
         }));
         pool.shutdown();
         JSONObject feeds=new JSONObject();
+        JSONArray unavailable=new JSONArray();
         Set<String> seen=new HashSet<>();
         StringBuilder message=new StringBuilder("## 公开来源检查\n\n");
         for(String id:pending.keySet()){
@@ -65,6 +66,7 @@ public final class Collector {
                 message.append("- ").append(id).append(" · ").append(batch.size()).append(" 条\n");
             }catch(Exception ex){
                 pending.get(id).cancel(true);
+                unavailable.put(id);
                 feeds.put(id,new JSONArray());
                 message.append("- ").append(id).append(" · 获取失败，本轮无可推送数据\n");
                 Throwable cause=ex instanceof ExecutionException?ex.getCause():ex;
@@ -86,7 +88,7 @@ public final class Collector {
                 System.out.println("No change. Fresh snapshot retained.");return;
             }
         }
-        JSONObject data=new JSONObject().put("schema",1).put("contract",1).put("generated",now).put("feeds",feeds);
+        JSONObject data=new JSONObject().put("schema",1).put("contract",1).put("unavailable",unavailable).put("generated",now).put("feeds",feeds);
         Verification.check(data);
         byte[] raw=data.toString().getBytes(StandardCharsets.UTF_8);
         if(raw.length>700000)throw new IllegalStateException("Snapshot too large");

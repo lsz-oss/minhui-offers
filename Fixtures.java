@@ -20,7 +20,7 @@ public class Fixtures {
                 return new Verification.Response(url,"image/jpeg",bytes.toByteArray());
             }
             return new Verification.Response(url,"text/html; charset=utf-8",html.getBytes(StandardCharsets.UTF_8));
-        },s->infer?new JSONArray("[2]"):new JSONArray(),new Verification.Stats());
+        },s->infer?new JSONArray("[1]"):new JSONArray(),new Verification.Stats());
     }
     public static void main(String[] args)throws Exception{
         String steps="<ol><li>打开官方平台进入活动页。</li><li>点击报名。</li></ol>";

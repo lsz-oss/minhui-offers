@@ -196,7 +196,7 @@ final class Verification {
     static final Pattern ACTION=Pattern.compile("打开|进入|点击|点选|搜索|扫码|扫描|前往|登录|登陆|进行报名|在线报名|报名渠道|申请办理|选择|填写|提交|上传|确认|立即绑定|领取红包|下单|支付订单|设置为第一扣款顺序|首次绑定|兑换|访问|下载|注册|签到|添加|购买|出示|核销码|关注|(?i:\\b(open|click|tap|select|visit|claim|redeem|sign up|choose|submit|apply|download)\\b)");
     static final Pattern NUMBER=Pattern.compile("^(第?[一二三四五六七八九十0-9]{1,3}[步骤、.．)）:：]|[（(][一二三四五六七八九0-9]+[）)]|步骤\\s*[一二三四五六七八九0-9]|step\\s*\\d)",Pattern.CASE_INSENSITIVE);
     static boolean safe(String t){return t.length()>=4&&t.length()<=175&&!PRIVATE.matcher(t).find();}
-    static boolean actionable(String t){return safe(t)&&ACTION.matcher(t).find()&&!t.matches(".*(未尽事宜|其他事宜|条款|可使用场景|以.*为准|限领|违约|有关商品或服务|产品或服务|提供商|由美团|法律|咨询|投诉|充值|联系在线客服|不正当|违反|视为|有权|责任|退款|仅限|仅在|代理|经销|由服务商|神券可在|每日只能|只能领取|手机号码|权益有效|活动期间持卡人所|活动规则|报名规则|订单满|同一用户|活动对象|该块包含|优惠券使用|到账后|自动扣减|规则如|不支持|本条款|用户协议|不得|禁止|不可|不能|无法|无需|请勿|截止时间|活动时间|名额已满|已结束|已过期|领取失败|办理贷款|转账|密码).*");}
+    static boolean actionable(String t){return safe(t)&&!t.matches(".*(盗刷|风控|涉嫌|未成年人|联系方式|取消资格|服务由|合作关系|不承担|权利|限于|严禁|服务协议|失效|安全提示).*")&&ACTION.matcher(t).find()&&!t.matches(".*(未尽事宜|其他事宜|条款|可使用场景|以.*为准|限领|违约|有关商品或服务|产品或服务|提供商|由美团|法律|咨询|投诉|充值|联系在线客服|不正当|违反|视为|有权|责任|退款|仅限|仅在|代理|经销|由服务商|神券可在|每日只能|只能领取|手机号码|权益有效|活动期间持卡人所|活动规则|报名规则|订单满|同一用户|活动对象|该块包含|优惠券使用|到账后|自动扣减|规则如|不支持|本条款|用户协议|不得|禁止|不可|不能|无法|无需|请勿|截止时间|活动时间|名额已满|已结束|已过期|领取失败|办理贷款|转账|密码).*");}
     static String summary(Element body)throws IOException{
         LinkedHashSet<String> parts=new LinkedHashSet<>();
         for(Element el:body.select("p,li,dd,td,div:not(:has(*))")){
@@ -260,9 +260,10 @@ final class Verification {
         String origin="extracted";
         if(steps.isEmpty()&&!o.getString("category").equals("news")){
             String s=o.getString("summary");
-            String[] lines=s.split("\n");
-            if(Arrays.stream(lines).anyMatch(Verification::actionable)){
-                for(Object v:model.select(s)){
+            String[] lines=Arrays.stream(s.split("\n")).filter(Verification::actionable)
+                .filter(line->compact(body.text()).contains(line)).toArray(String[]::new);
+            if(lines.length>0){
+                for(Object v:model.select(String.join("\n",lines))){
                     require(v instanceof Integer&&((int)v)>0&&((int)v)<=lines.length,"inference index");
                     String line=lines[(int)v-1];
                     require(actionable(line)&&compact(body.text()).contains(line),"inference unsupported");
@@ -309,7 +310,7 @@ final class Verification {
     static JSONObject verify(JSONObject raw,Transport net,Selector model,Stats stats)throws Exception{
         String src=raw.getString("src"),url=raw.getString("url"),title=raw.getString("title");
         stats.checked++;
-        require(!PRIVATE.matcher(title).find(),"private");
+        require(!PRIVATE.matcher(title).find()&&!title.matches(".*(个人名单|联系电话|中奖名单).*"),"private");
         Page page=urlValidator(src,url,title,net);
         stats.matched++;
         boolean illustrated=candidates(page).stream().anyMatch(c->!c.url().matches("(?i).*(og-image.svg|favicon|navEWM|logo|avatar|sprite|qrcode|pixel|icon[_.-]).*"));
