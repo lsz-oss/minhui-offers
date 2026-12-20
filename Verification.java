@@ -319,6 +319,11 @@ final class Verification {
         if(!images.isEmpty())stats.decoded++;
         String category=switch(src){case "fj","xm4"->"notice";case "fjn","aiq","aip","aigo","aioai","ith"->"news";default->"deal";};
         String summary=summary(page.body);
+        // Third-party copy is not evidence of guaranteed winnings or eligibility.
+        if(src.equals("huo2")){
+            require(!page.body.text().matches("(?is).*(必中|必得|百分百|稳赚|保底|切换城市|手动修改|修改地区|改定位|扫码支付|二维码支付|下载链接|联系客服|加群|进群|转账给|已结束|过期失效).*"),"unverified promotion");
+            require(!title.matches(".*(抽奖|抽[0-9]|抽红包|抽立减金).*"),"lottery");
+        }
         if(illustrated&&images.isEmpty())
             throw new IOException("no valid article image");
         if(src.equals("aiq")||src.equals("aigo")||src.equals("aip")||src.equals("aioai"))
